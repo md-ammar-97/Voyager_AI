@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voyager AI - Verified Itinerary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "terracotta-alert": "#C84C32",
+                        "on-surface-variant": "#444748",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-fixed": "#1c1b1a",
+                        "sage-safe": "#4A6741",
+                        "tertiary-fixed-dim": "#cac6c4",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-container-high": "#ebe7e6",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "surface-bright": "#fdf8f8",
+                        "surface": "#fdf8f8",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#63635f",
+                        "on-error": "#ffffff",
+                        "surface-white": "#FFFFFF",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#ddd9d8",
+                        "on-background": "#1c1b1b",
+                        "surface-container": "#f1edec",
+                        "inverse-primary": "#c8c6c5",
+                        "on-secondary-fixed": "#1b1c19",
+                        "outline": "#747878",
+                        "surface-carbon-overlay": "#222222",
+                        "on-secondary-fixed-variant": "#474744",
+                        "surface-tint": "#5f5e5e",
+                        "inverse-on-surface": "#f4f0ef",
+                        "primary-fixed": "#e5e2e1",
+                        "on-primary-fixed-variant": "#474746",
+                        "primary-container": "#1c1b1b",
+                        "background": "#fdf8f8",
+                        "on-primary-container": "#858383",
+                        "outline-variant": "#c4c7c7",
+                        "tertiary-container": "#1c1b1a",
+                        "on-surface": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#868382",
+                        "secondary-fixed": "#e4e2dd",
+                        "secondary-container": "#e1dfdb",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#e6e2df",
+                        "secondary": "#5e5e5b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c8c6c2",
+                        "surface-container-low": "#f7f3f2",
+                        "inverse-surface": "#313030",
+                        "primary": "#000000",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary": "#000000"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0px",
+                        lg: "0px",
+                        xl: "0px",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "0.5rem",
+                        "margin-desktop": "4rem",
+                        "stack-lg": "2rem",
+                        "margin-mobile": "1.25rem",
+                        "section-gap": "5rem",
+                        "gutter": "1.5rem",
+                        "stack-md": "1rem"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Inter"],
+                        "display-hero": ["Instrument Serif"],
+                        "headline-lg-mobile": ["Instrument Serif"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Instrument Serif"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Instrument Serif"],
+                        "mono-ui": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "600" }],
+                        "display-hero": ["80px", { lineHeight: "1.0", letterSpacing: "-0.02em", fontWeight: "400" }],
+                        "headline-lg-mobile": ["36px", { lineHeight: "1.1", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-md": ["32px", { lineHeight: "1.2", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-lg": ["48px", { lineHeight: "1.1", fontWeight: "400" }],
+                        "mono-ui": ["13px", { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for clean masonry look if needed */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e5e2e1; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-surface-carbon-overlay selection:text-surface-white min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-dim flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 sticky top-0 z-40 border-b border-primary/10 dark:border-primary-fixed-dim/10 flat no shadows hidden md:flex">
+<div class="font-display-hero text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">Voyager AI</div>
+<div class="flex items-center gap-gutter">
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant dark:text-on-tertiary-container pb-1 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 scale-100 active:scale-95 transition-transform" href="#">Explore</a>
+<a class="font-label-caps text-label-caps uppercase text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 scale-100 active:scale-95 transition-transform" href="#">Itineraries</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant dark:text-on-tertiary-container pb-1 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 scale-100 active:scale-95 transition-transform" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+<button class="flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+</button>
+<button class="bg-primary text-on-primary font-label-caps text-label-caps uppercase px-6 py-3 hover:bg-surface-carbon-overlay transition-colors ml-stack-md border border-primary">
+                Plan Trip
+            </button>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-grow px-margin-mobile md:px-margin-desktop pb-section-gap pt-stack-lg flex flex-col md:flex-row gap-gutter">
+<!-- Left Content -->
+<div class="flex-1 flex flex-col gap-section-gap pb-24 md:pb-0">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row justify-between items-start gap-stack-lg border-b border-primary/10 pb-stack-lg">
+<div class="max-w-2xl">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-stack-sm">Japan Trip</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">An immersive 10-day journey through Tokyo's urban landscape and Kyoto's historic temples, optimized for your preferences.</p>
+</div>
+<div class="text-left md:text-right">
+<div class="font-mono-ui text-mono-ui text-on-surface-variant mb-1">Estimated Total</div>
+<div class="font-headline-md text-headline-md text-primary">$2,650</div>
+</div>
+</section>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Map Placeholder -->
+<div class="lg:w-1/3 aspect-[4/3] lg:aspect-auto bg-surface-container border border-primary/10 relative overflow-hidden group">
+<img alt="Map" class="w-full h-full object-cover grayscale opacity-60 mix-blend-multiply group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" data-alt="A minimalist, top-down satellite view of Japan, heavily stylized in grayscale to match an architectural blueprint aesthetic. The landmass is subtly textured against a stark, light linen background, with major transit routes highlighted in thin, sharp carbon lines." data-location="Japan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxDY1fnuubJpUxZRpYxFUX2CRBPGOvL24JU8qP-jalSMps0Z3fB2mJu0A1kAV4NPeWWedB3N-YIEec5mK4R2e9CdxkOdthgK4aDQJ3G3erBsJU4iJQ4x1F9CtHCO1qEWcI4ElitGDc8sKov0mboyfq7bsKgTOD_NX9sSAqRkX0vkoQFt_-3sePpXspG_72-8JRB-q8hlxBUKHAT9B8Qzj7OqdPPm7J5L58M6jgg57Wkch_kvV79coH2f4HRmJuAYLVDRfxnEKC3g"/>
+<div class="absolute inset-0 border border-primary/10 pointer-events-none"></div>
+<div class="absolute bottom-stack-md left-stack-md bg-surface-white border border-primary/10 px-3 py-1 font-mono-ui text-mono-ui text-primary shadow-sm">Route Map</div>
+</div>
+<!-- Budget Breakdown Card -->
+<div class="lg:w-2/3 flex flex-col gap-stack-md">
+<div class="bg-surface-white border border-primary/10 p-stack-lg flex flex-col gap-stack-md hover:scale-[1.01] hover:shadow-md transition-all duration-300">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Logistics</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 font-mono-ui text-mono-ui" onclick="toggleSidebar()">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                                AI Rationale
+                            </button>
+</div>
+<!-- Bars -->
+<div class="flex flex-col gap-3 font-mono-ui text-mono-ui">
+<div class="flex items-center gap-4">
+<div class="w-24 text-on-surface-variant">Stay</div>
+<div class="flex-grow h-2 bg-surface-container relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-primary w-[45%]"></div>
+</div>
+<div class="w-16 text-right">$1,200</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-24 text-on-surface-variant">Transport</div>
+<div class="flex-grow h-2 bg-surface-container relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-primary w-[25%]"></div>
+</div>
+<div class="w-16 text-right">$650</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-24 text-on-surface-variant">Food</div>
+<div class="flex-grow h-2 bg-surface-container relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-primary w-[20%]"></div>
+</div>
+<div class="w-16 text-right">$500</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-24 text-on-surface-variant">Activities</div>
+<div class="flex-grow h-2 bg-surface-container relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-primary w-[10%]"></div>
+</div>
+<div class="w-16 text-right">$300</div>
+</div>
+</div>
+</div>
+<!-- Alert State -->
+<div class="border border-terracotta-alert bg-surface-bright p-stack-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-stack-md">
+<div class="flex items-start gap-3 text-terracotta-alert">
+<span class="material-symbols-outlined fill-icon mt-1">warning</span>
+<div>
+<div class="font-mono-ui text-mono-ui font-bold uppercase tracking-wider mb-1">Budget Alert</div>
+<div class="font-body-md text-body-md text-on-surface">Central Tokyo hotel rates are historically high for these dates.</div>
+</div>
+</div>
+<button class="flex-shrink-0 border border-terracotta-alert text-terracotta-alert font-label-caps text-label-caps uppercase px-4 py-2 hover:bg-terracotta-alert hover:text-surface-white transition-colors">
+                            Suggested Cheaper Swap
+                        </button>
+</div>
+</div>
+</div>
+<!-- Masonry Itinerary Grid -->
+<section class="mt-stack-lg">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-stack-lg border-b border-primary/10 pb-stack-sm">The Itinerary</h2>
+<div class="columns-1 md:columns-2 gap-gutter space-y-gutter">
+<!-- Day 1 Card -->
+<article class="break-inside-avoid bg-surface-white border border-primary/10 hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative group overflow-hidden flex flex-col">
+<div class="aspect-[4/3] w-full overflow-hidden relative">
+<img alt="Tokyo" class="w-full h-full object-cover grayscale-[50%] group-hover:grayscale-0 transition-all duration-700" data-alt="A cinematic, high-contrast photograph of a bustling Tokyo street crossing at dusk, viewed from slightly above. The neon signs emit a soft, diffused glow against the gathering dark blue twilight, while the pedestrians appear as stylized silhouettes in motion. The image captures an energetic yet disciplined urban aesthetic, matching a modern travel editorial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBIxvT2fVjYfc-AN31z3svhFc66cGQw13qAr19T3jWkUnrl2wczAHf7uEBWotvFTq8CSfWOs7N42Eykm6Bc8SIVvfP33P03QEDqQSGHBPeI0frfOed_PSYdMuSxYYdwevxiNbUxbUG2Qfgk3KlCpPf4K7ELY7Ya_4NHQZrjgbYWMxBvQ8NkAWFSXe3FOwH9J9uuoD7k0yiKTo75C1F5HhXpWeoM0Hx6kyhKPoUeETlA6S6wGwq7iOf-NKrL12KRZlJXnBfZURZ_w"/>
+<div class="absolute top-stack-md right-stack-md bg-sage-safe text-surface-white px-2 py-1 flex items-center gap-1 border border-surface-white/20 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]">groups</span>
+<span class="font-mono-ui text-mono-ui text-[10px] uppercase">Low Crowds</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-stack-md bg-gradient-to-t from-surface-carbon-overlay/80 to-transparent">
+<div class="font-mono-ui text-mono-ui text-surface-white/80 uppercase tracking-widest mb-1">Day 1 • Arrival</div>
+<h3 class="font-headline-md text-headline-md text-surface-white">Tokyo Immersion</h3>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-4">
+<!-- Slots -->
+<div class="flex items-start gap-stack-sm relative pl-6">
+<div class="absolute left-0 top-1 w-2 h-2 rounded-none border border-primary bg-surface-white"></div>
+<div class="absolute left-1 top-3 bottom-[-16px] w-[1px] bg-primary/20"></div>
+<div class="flex-grow">
+<div class="font-mono-ui text-mono-ui text-on-surface-variant flex justify-between">
+<span>Morning</span>
+<button class="text-outline hover:text-primary" onclick="toggleSidebar()" title="Rationale">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+</button>
+</div>
+<div class="font-body-md text-body-md mt-1">Settle into Shinjuku hotel. Coffee at local minimalist cafe.</div>
+</div>
+</div>
+<div class="flex items-start gap-stack-sm relative pl-6">
+<div class="absolute left-0 top-1 w-2 h-2 rounded-none border border-primary bg-primary"></div>
+<div class="absolute left-1 top-3 bottom-[-16px] w-[1px] bg-primary/20"></div>
+<div class="flex-grow">
+<div class="font-mono-ui text-mono-ui text-on-surface-variant flex justify-between">
+<span>Afternoon</span>
+<button class="text-outline hover:text-primary" onclick="toggleSidebar()" title="Rationale">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+</button>
+</div>
+<div class="font-body-md text-body-md mt-1">Explore Meiji Jingu. AI selected due to your preference for historic sites amidst nature.</div>
+</div>
+</div>
+<div class="flex items-start gap-stack-sm relative pl-6">
+<div class="absolute left-0 top-1 w-2 h-2 rounded-none border border-primary bg-surface-white"></div>
+<div class="flex-grow">
+<div class="font-mono-ui text-mono-ui text-on-surface-variant flex justify-between">
+<span>Evening</span>
+</div>
+<div class="font-body-md text-body-md mt-1">Omakase dinner in Shibuya. Reservation required.</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Day 2 Card -->
+<article class="break-inside-avoid bg-surface-white border border-primary/10 hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative group overflow-hidden flex flex-col">
+<div class="aspect-[3/4] w-full overflow-hidden relative">
+<img alt="Kyoto" class="w-full h-full object-cover grayscale-[50%] group-hover:grayscale-0 transition-all duration-700" data-alt="A serene, high-grain photograph of a traditional Japanese temple nestled against a lush, forest-covered mountainside. Morning mist obscures the base of the structure, adding depth and a sense of quiet reverence. The architectural lines of the temple roof are sharp and distinct against the soft background, shot in a minimalist documentary style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3U325nAcoWUUKIzauhmpOBTyLhkwyb3dGJcad44wztAHPMXFSfEvAYRYhANAty5nPVa1LDqRBUj7VOqRWD5Nc6A4hEcTi_J1wZv2VtUCLTg3h9r2xN9Mp0-3TvmRHiT9viDoFmHhEXs4q5hxNfDGuCpbKFFMCQ8jqwDG61ccBj_8JBhKzJpkqArMOcxhn30q_FCilnqrluGIM9gNKpaLX1bo8tXWDAsfd5Rizl9VrVnwgK2yVPd1uNBCEX_XqtxJ_ENa-XN4XFA"/>
+<div class="absolute bottom-0 left-0 w-full p-stack-md bg-gradient-to-t from-surface-carbon-overlay/80 to-transparent">
+<div class="font-mono-ui text-mono-ui text-surface-white/80 uppercase tracking-widest mb-1">Day 2 • Transit</div>
+<h3 class="font-headline-md text-headline-md text-surface-white">Kyoto Bound</h3>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-4">
+<div class="flex items-start gap-stack-sm relative pl-6">
+<div class="absolute left-0 top-1 w-2 h-2 rounded-none border border-primary bg-surface-white"></div>
+<div class="absolute left-1 top-3 bottom-[-16px] w-[1px] bg-primary/20"></div>
+<div class="flex-grow">
+<div class="font-mono-ui text-mono-ui text-on-surface-variant flex justify-between">
+<span>Morning</span>
+</div>
+<div class="font-body-md text-body-md mt-1">Shinkansen from Tokyo Station to Kyoto. 2.5 hours.</div>
+</div>
+</div>
+<div class="flex items-start gap-stack-sm relative pl-6">
+<div class="absolute left-0 top-1 w-2 h-2 rounded-none border border-primary bg-primary"></div>
+<div class="flex-grow">
+<div class="font-mono-ui text-mono-ui text-on-surface-variant flex justify-between">
+<span>Afternoon</span>
+<button class="text-outline hover:text-primary" onclick="toggleSidebar()" title="Rationale">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+</button>
+</div>
+<div class="font-body-md text-body-md mt-1">Check into Ryokan. Kinkaku-ji visit scheduled for late afternoon to catch optimal golden hour lighting.</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Nudge Input -->
+<div class="fixed bottom-24 md:bottom-12 right-margin-mobile md:right-margin-desktop w-full max-w-sm z-30">
+<div class="bg-surface-white border border-surface-carbon-overlay shadow-xl flex items-center p-2 focus-within:ring-1 focus-within:ring-primary transition-shadow">
+<span class="material-symbols-outlined text-on-surface-variant ml-2">edit_note</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md placeholder:text-on-surface-variant/50 text-primary px-3" placeholder="Make day 3 cheaper..." type="text"/>
+<button class="bg-primary text-on-primary p-2 hover:bg-surface-carbon-overlay transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+<!-- SideNavBar (Skeptic Sidebar) -->
+<aside class="bg-surface-carbon-overlay dark:bg-surface-carbon-overlay opacity-95 shadow-xl fixed inset-y-0 right-0 w-80 translate-x-full transition-transform duration-300 ease-in-out flex flex-col h-full p-stack-md z-50" id="sideNav">
+<div class="flex justify-between items-start mb-stack-lg pb-stack-md border-b border-surface-white/20">
+<div>
+<h2 class="font-label-caps text-label-caps text-surface-white uppercase mb-1">Skeptic Sidebar</h2>
+<p class="font-mono-ui text-mono-ui text-on-tertiary-container">AI Logic &amp; Sources</p>
+</div>
+<button class="text-surface-white hover:text-primary-fixed-dim" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex-grow flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 font-mono-ui text-mono-ui text-on-tertiary-container hover:bg-on-surface-variant/10 transition-all" href="#">
+<span class="material-symbols-outlined">explore</span>
+                Destinations
+            </a>
+<a class="flex items-center gap-3 p-3 font-mono-ui text-mono-ui text-on-tertiary-container hover:bg-on-surface-variant/10 transition-all" href="#">
+<span class="material-symbols-outlined">travel_explore</span>
+                Logistics
+            </a>
+<a class="flex items-center gap-3 p-3 font-mono-ui text-mono-ui text-on-tertiary-container hover:bg-on-surface-variant/10 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Budget
+            </a>
+<a class="flex items-center gap-3 p-3 font-mono-ui text-mono-ui text-surface-white font-bold bg-on-surface-variant/20 hover:bg-on-surface-variant/10 transition-all" href="#">
+<span class="material-symbols-outlined fill-icon">psychology</span>
+                Rationale
+            </a>
+</nav>
+<div class="mt-auto pt-stack-md border-t border-surface-white/20 flex flex-col gap-3">
+<button class="w-full bg-surface-white text-primary font-label-caps text-label-caps uppercase py-3 hover:bg-surface-container-high transition-colors">
+                Export PDF
+            </button>
+<a class="flex items-center gap-3 p-3 font-mono-ui text-mono-ui text-on-tertiary-container hover:bg-on-surface-variant/10 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</aside>
+<!-- Overlay for Sidebar -->
+<div class="fixed inset-0 bg-surface-carbon-overlay/20 backdrop-blur-sm z-40 hidden transition-opacity opacity-0" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="bg-surface dark:bg-surface-dim border-t border-primary/10 dark:border-primary-fixed-dim/10 flat no shadows fixed bottom-0 left-0 w-full z-40 flex justify-around items-center px-margin-mobile py-3 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high transition-colors active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined mb-1">edit_note</span>
+<span class="font-label-caps text-label-caps uppercase">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-high transition-colors active:scale-90 transition-transform p-2 relative" href="#">
+<span class="material-symbols-outlined fill-icon mb-1">auto_awesome</span>
+<span class="font-label-caps text-label-caps uppercase">Active Plan</span>
+<!-- Active indicator dot -->
+<div class="absolute -top-1 right-2 w-2 h-2 bg-primary rounded-full"></div>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high transition-colors active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps uppercase">Account</span>
+</a>
+</nav>
+<script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sideNav');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    overlay.classList.add('opacity-100');
+                }, 10);
+                document.body.style.overflow = 'hidden'; // Prevent scrolling underneath
+            } else {
+                sidebar.classList.remove('translate-x-0');
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300); // match transition duration
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body></html>

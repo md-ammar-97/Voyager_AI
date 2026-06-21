@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ itinerary.trip_summary.destination | default('Itinerary') }} — Voyager AI</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #aaa;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 10pt;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  /* Cover */
+  .cover {
+    page-break-after: always;
+    padding: 60px 0 40px;
+    border-bottom: 2px solid #000;
+  }
+  .wordmark {
+    font-size: 14pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 48px;
+  }
+  .cover-destination {
+    font-size: 36pt;
+    font-weight: normal;
+    line-height: 1.1;
+    color: #000;
+    margin: 0 0 16px 0;
+  }
+  .cover-meta {
+    font-size: 12pt;
+    color: #555;
+    margin: 0 0 32px 0;
+  }
+  .verified-badge {
+    display: inline-block;
+    background: #4A6741;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    font-weight: bold;
+    padding: 6px 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Budget */
+  .section-heading {
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #999;
+    margin: 0 0 12px 0;
+    font-weight: bold;
+  }
+  .budget-section {
+    margin-bottom: 32px;
+  }
+  .budget-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .budget-label {
+    width: 100px;
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    color: #555;
+    text-transform: capitalize;
+  }
+  .budget-bar-track {
+    flex: 1;
+    background: #e8e4e0;
+    height: 3px;
+    margin: 0 10px;
+  }
+  .budget-bar-fill {
+    background: #000;
+    height: 3px;
+  }
+  .budget-amount {
+    width: 60px;
+    text-align: right;
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    color: #333;
+  }
+
+  /* Days */
+  .day-card {
+    page-break-before: always;
+    padding-top: 8px;
+  }
+  .day-label {
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+    margin: 0 0 4px 0;
+  }
+  .day-theme {
+    font-size: 20pt;
+    font-weight: normal;
+    color: #000;
+    margin: 0 0 24px 0;
+    border-bottom: 1px solid #e0dcd8;
+    padding-bottom: 12px;
+  }
+
+  .slot-row {
+    display: flex;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .slot-time {
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #aaa;
+    width: 64px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .slot-content {
+    flex: 1;
+  }
+  .slot-title {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #000;
+    margin: 0 0 3px 0;
+  }
+  .slot-desc {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+  }
+  .slot-meta {
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    color: #888;
+  }
+  .crowd-tag {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 7pt;
+    font-weight: bold;
+    padding: 1px 5px;
+    color: #fff;
+    margin-right: 4px;
+    text-transform: uppercase;
+  }
+  .crowd-busy { background: #C84C32; }
+  .crowd-moderate { background: #D4850A; }
+  .crowd-quiet { background: #4A6741; }
+  .rationale {
+    font-size: 8.5pt;
+    color: #999;
+    font-style: italic;
+    margin: 2px 0 0 0;
+  }
+
+  /* Stay & transport */
+  .logistics-section { margin-top: 24px; }
+  .logistics-table { width: 100%; border-collapse: collapse; }
+  .logistics-table td { padding: 6px 8px; font-size: 9pt; border-bottom: 1px solid #eee; }
+  .logistics-table .city-name { font-weight: bold; color: #000; }
+  .logistics-table .transport { color: #888; font-style: italic; }
+
+  /* Caveats */
+  .caveats {
+    background: #fff3cd;
+    border-left: 3px solid #D4850A;
+    padding: 12px 16px;
+    margin-top: 32px;
+    font-family: Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #856404;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+{# ── Cover page ── #}
+<div class="cover">
+  <div class="wordmark">Voyager AI</div>
+  <h1 class="cover-destination">{{ itinerary.trip_summary.destination | default('Your Itinerary') }}</h1>
+  <p class="cover-meta">
+    {{ itinerary.trip_summary.duration_days | default(duration_days) }}-day itinerary
+    {% if itinerary.trip_summary.cities %}
+    &middot; {{ itinerary.trip_summary.cities | join(', ') }}
+    {% endif %}
+    &middot; Est. ${{ itinerary.trip_summary.estimated_total | default(0) | int }}
+  </p>
+  {% if review_pass %}
+  <div class="verified-badge">PLAN VERIFIED ✓ {{ score | int }}/100</div>
+  {% endif %}
+</div>
+
+{# ── Budget breakdown ── #}
+{% if itinerary.budget_breakdown %}
+<div class="budget-section">
+  <p class="section-heading">Budget Breakdown</p>
+  {% set total = itinerary.budget_breakdown.total | default(1) %}
+  {% for cat, amount in itinerary.budget_breakdown.items() %}
+  {% if cat != 'total' and amount is number %}
+  {% set pct = ((amount / total) * 100) | round(0) | int %}
+  <div class="budget-row">
+    <span class="budget-label">{{ cat }}</span>
+    <div class="budget-bar-track">
+      <div class="budget-bar-fill" style="width:{{ [pct, 100] | min }}%;"></div>
+    </div>
+    <span class="budget-amount">${{ amount | int }}</span>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+{# ── Day cards ── #}
+{% for day in itinerary.days %}
+<div class="day-card">
+  <p class="day-label">Day {{ day.day }}</p>
+  <h2 class="day-theme">{{ day.theme }}</h2>
+
+  {% for block in day.blocks %}
+  <div class="slot-row">
+    <div class="slot-time">{{ block.slot }}</div>
+    <div class="slot-content">
+      <p class="slot-title">{{ block.title }}</p>
+      <p class="slot-desc">{{ block.description }}</p>
+      <div class="slot-meta">
+        {% if block.crowd_tag %}
+        <span class="crowd-tag crowd-{{ block.crowd_tag }}">{{ block.crowd_tag }}</span>
+        {% endif %}
+        {% if block.estimated_cost %}~${{ block.estimated_cost | int }} est.{% endif %}
+      </div>
+      {% if block.rationale %}
+      <p class="rationale">Why: {{ block.rationale }}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+{# ── Stay & transport ── #}
+{% if itinerary.stay_and_transport %}
+<div class="logistics-section">
+  <p class="section-heading">Stay &amp; Transport</p>
+  <table class="logistics-table">
+    {% for item in itinerary.stay_and_transport %}
+    <tr>
+      <td class="city-name">{{ item.city }}</td>
+      <td>{{ item.hotel_area | default('') }}</td>
+      <td align="right">{% if item.nightly_rate %}~${{ item.nightly_rate | int }}/night{% endif %}</td>
+    </tr>
+    {% if item.transport_to_next %}
+    <tr>
+      <td colspan="3" class="transport">&rarr; {{ item.transport_to_next }}</td>
+    </tr>
+    {% endif %}
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{# ── Caveats ── #}
+<div class="caveats">
+  <strong>Please note:</strong> All prices are estimates and may vary. Verify costs before booking.
+  {% if itinerary.caveats %}
+  {% for caveat in itinerary.caveats %}
+  <br>• {{ caveat }}
+  {% endfor %}
+  {% endif %}
+</div>
+
+</body>
+</html>

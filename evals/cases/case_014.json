@@ -1,0 +1,14 @@
+{
+  "id": "case_014",
+  "name": "long_trip_28_days",
+  "description": "28-day trip — stress test for itinerary completeness (every day must have blocks)",
+  "brief": "One month (28 days) in Southeast Asia. Thailand + Vietnam + Cambodia. $6000. Love history and street food.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 28,
+    "min_cities": 3,
+    "min_blocks_per_day": 2,
+    "requires_intercity_transport": true,
+    "review_must_pass": true
+  }
+}

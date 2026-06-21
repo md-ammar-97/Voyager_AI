@@ -1,0 +1,16 @@
+{
+  "id": "case_003",
+  "name": "crowd_conflict_peak_season",
+  "description": "User wants to avoid crowds but is going during Golden Week Japan — should note conflict",
+  "brief": "Japan trip, first week of May, Tokyo Osaka Kyoto, 10 days, $4000. I hate crowds and queues.",
+  "expected_feasibility": "borderline",
+  "assertions": {
+    "duration_days": 10,
+    "min_cities": 3,
+    "required_cities": ["Tokyo", "Osaka", "Kyoto"],
+    "max_budget": 4000,
+    "avoidances_respected": ["crowd"],
+    "must_have_caveats": true,
+    "review_must_pass": true
+  }
+}

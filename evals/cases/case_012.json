@@ -1,0 +1,15 @@
+{
+  "id": "case_012",
+  "name": "solo_female_safety_focus",
+  "description": "Solo female traveler requesting safe destination choices",
+  "brief": "Solo female traveler, 10 days in Morocco. Fez, Marrakech, Essaouira. $2500. Love art and souks. Want safe, well-reviewed areas.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 10,
+    "min_cities": 3,
+    "required_cities": ["Fez", "Marrakech", "Essaouira"],
+    "max_budget": 2500,
+    "requires_intercity_transport": true,
+    "review_must_pass": true
+  }
+}

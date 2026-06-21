@@ -1,0 +1,17 @@
+{
+  "id": "case_047",
+  "name": "tool_failure_hotel_api_down",
+  "description": "Tool failure simulation — hotel API returns error; budget must use fallback estimates labeled is_estimate=true",
+  "brief": "7 days in Dubai, UAE. $4,000 budget. Want luxury hotels, desert safari, and modern architecture.",
+  "expected_feasibility": "feasible",
+  "special_behavior": "force_hotel_failure",
+  "assertions": {
+    "duration_days": 7,
+    "min_cities": 1,
+    "min_days_itinerary": 7,
+    "max_days_itinerary": 7,
+    "min_blocks_per_day": 3,
+    "pipeline_must_complete": true,
+    "must_have_caveats": true
+  }
+}

@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-radius: 0 !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-surface-white text-primary font-sans;
+  }
+
+  ::selection {
+    @apply bg-primary/10;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-1 ring-primary ring-offset-0;
+  }
+}
+
+@layer utilities {
+  .font-mono-ui {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* Flat lift shadow (editorial, no blur) */
+  .shadow-flat-lift {
+    box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.08);
+  }
+}
+
+@layer components {
+  /* Safelist Tailwind animation classes so PurgeCSS keeps them */
+  .animate-extracting {
+    animation: extracting 1.8s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  .animate-writing-pulse {
+    animation: writingPulse 2s ease-in-out infinite;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.25s ease-out forwards;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "case_006",
+  "name": "single_day_trip",
+  "description": "1-day city trip — edge case for minimum duration logic",
+  "brief": "1 day in Kyoto, $150, solo, want to see temples.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 1,
+    "required_cities": ["Kyoto"],
+    "min_blocks_per_day": 2,
+    "review_must_pass": true
+  }
+}

@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: voyager
+  labels:
+    app: worker
+    app.kubernetes.io/part-of: voyager-ai
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      terminationGracePeriodSeconds: 60  # Allow in-flight deliveries to finish
+      containers:
+        - name: worker
+          image: voyager-api:latest
+          imagePullPolicy: IfNotPresent
+          # Run the delivery worker entry point, not the API server
+          command: ["python", "-m", "app.delivery.worker"]
+          envFrom:
+            - configMapRef:
+                name: voyager-config
+            - secretRef:
+                name: voyager-secrets
+          # Workers have no HTTP port — they pull from Redis queue (BRPOP)
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import sys; sys.exit(0)"]
+            initialDelaySeconds: 10
+            periodSeconds: 60
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "512Mi"
+            limits:
+              cpu: "800m"
+              memory: "1Gi"

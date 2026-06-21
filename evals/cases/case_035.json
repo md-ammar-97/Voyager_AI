@@ -1,0 +1,16 @@
+{
+  "id": "case_035",
+  "name": "tight_budget_vietnam_5day",
+  "description": "Tight budget — $40/day in Vietnam is borderline but achievable",
+  "brief": "5 days in Hanoi, Vietnam. $200 budget. Budget traveler, fine with street food and guesthouses.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 5,
+    "min_cities": 1,
+    "max_budget": 200,
+    "min_days_itinerary": 5,
+    "max_days_itinerary": 5,
+    "min_blocks_per_day": 3,
+    "must_have_caveats": true
+  }
+}

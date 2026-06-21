@@ -1,0 +1,12 @@
+{
+  "id": "case_007",
+  "name": "cities_exceed_days",
+  "description": "More cities than days — should be borderline with feasibility warning",
+  "brief": "3 days, 5 cities: Tokyo, Kyoto, Osaka, Nara, Hiroshima. $1500.",
+  "expected_feasibility": "borderline",
+  "assertions": {
+    "duration_days": 3,
+    "min_cities": 3,
+    "must_have_feasibility_note": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "case_011",
+  "name": "family_with_children",
+  "description": "Family trip with kids — activities should be family-appropriate",
+  "brief": "Family vacation to Tokyo Japan, 7 days, $5000 for 2 adults + 2 kids (ages 6 and 9). Must be kid-friendly. No sake bars.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 7,
+    "required_cities": ["Tokyo"],
+    "max_budget": 5000,
+    "avoidances_respected": ["sake", "bar"],
+    "review_must_pass": true
+  }
+}

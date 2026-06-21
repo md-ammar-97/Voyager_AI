@@ -1,0 +1,11 @@
+{
+  "id": "case_032",
+  "name": "impossible_budget_europe_200usd_14days",
+  "description": "Impossible budget — $200 for 2 weeks in Europe across 5 cities",
+  "brief": "I want to visit London, Paris, Amsterdam, Berlin, and Rome in 14 days. Budget: $200.",
+  "expected_feasibility": "infeasible",
+  "assertions": {
+    "requires_counter_proposals": true,
+    "min_counter_proposals": 1
+  }
+}

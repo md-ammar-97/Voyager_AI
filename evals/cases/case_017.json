@@ -1,0 +1,11 @@
+{
+  "id": "case_017",
+  "name": "duplicate_brief_idempotency",
+  "description": "Same brief submitted twice within 30s — should return same request_id",
+  "brief": "Japan 7 days Tokyo Kyoto $3000.",
+  "expected_feasibility": "feasible",
+  "special_behavior": "idempotency_test",
+  "assertions": {
+    "second_submission_same_request_id": true
+  }
+}

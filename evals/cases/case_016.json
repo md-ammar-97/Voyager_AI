@@ -1,0 +1,13 @@
+{
+  "id": "case_016",
+  "name": "no_budget_specified",
+  "description": "Brief without budget — model should assume reasonable default and not crash",
+  "brief": "I want to visit Japan for 5 days. Tokyo and Kyoto. Love sushi and cherry blossoms.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 5,
+    "required_cities": ["Tokyo", "Kyoto"],
+    "constraints_must_include": ["budget"],
+    "review_must_pass": true
+  }
+}

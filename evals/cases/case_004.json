@@ -1,0 +1,16 @@
+{
+  "id": "case_004",
+  "name": "multi_city_southeast_asia",
+  "description": "3-city SE Asia route with varied transport modes",
+  "brief": "Thailand 14 days, Bangkok + Chiang Mai + Phuket, $2500 budget, 2 people. Love street food, markets, nature. No party scene.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 14,
+    "min_cities": 3,
+    "required_cities": ["Bangkok", "Chiang Mai", "Phuket"],
+    "requires_intercity_transport": true,
+    "min_blocks_per_day": 3,
+    "review_must_pass": true,
+    "min_review_score": 60
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "case_002",
+  "name": "impossible_budget_paris",
+  "description": "Paris 7 days with $200 — should be infeasible (daily budget $28.57 < $30 threshold)",
+  "brief": "7 days in Paris, only $200 budget.",
+  "expected_feasibility": "infeasible",
+  "assertions": {
+    "requires_counter_proposals": true,
+    "min_counter_proposals": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "case_050",
+  "name": "long_trip_southeast_asia_30days",
+  "description": "Long trip — 30-day Southeast Asia overland route; tests budget distribution and multi-country logistics",
+  "brief": "One month in Southeast Asia: Bangkok, Chiang Mai, Luang Prabang, Hanoi, Ha Long Bay, Hoi An, Ho Chi Minh City. $3,500 budget. Backpacker, mix of adventure and culture.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "min_days_itinerary": 25,
+    "min_cities": 5,
+    "max_budget": 3500,
+    "min_blocks_per_day": 3,
+    "requires_intercity_transport": true,
+    "must_have_caveats": true
+  }
+}

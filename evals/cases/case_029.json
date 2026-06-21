@@ -1,0 +1,17 @@
+{
+  "id": "case_029",
+  "name": "missing_field_no_preferences",
+  "description": "Missing field — no preferences stated; plan should still be generated",
+  "brief": "7 days in Japan. Tokyo only. $3,500 budget.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 7,
+    "min_cities": 1,
+    "required_cities": ["Tokyo"],
+    "max_budget": 3500,
+    "min_days_itinerary": 7,
+    "max_days_itinerary": 7,
+    "min_blocks_per_day": 3,
+    "review_must_pass": true
+  }
+}

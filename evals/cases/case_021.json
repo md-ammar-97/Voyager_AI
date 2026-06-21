@@ -1,0 +1,19 @@
+{
+  "id": "case_021",
+  "name": "happy_path_paris_5day",
+  "description": "Happy path — Paris, 5 days, moderate budget, art/food preferences",
+  "brief": "5 days in Paris, France. Budget around $2,500. Love art museums and French cuisine. Prefer smaller restaurants over tourist traps.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 5,
+    "min_cities": 1,
+    "required_cities": ["Paris"],
+    "max_budget": 2500,
+    "min_days_itinerary": 5,
+    "max_days_itinerary": 5,
+    "min_blocks_per_day": 3,
+    "preferences_matched": ["art", "food"],
+    "review_must_pass": true,
+    "min_review_score": 60
+  }
+}

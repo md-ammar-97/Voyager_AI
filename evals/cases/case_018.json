@@ -1,0 +1,13 @@
+{
+  "id": "case_018",
+  "name": "contradictory_preferences",
+  "description": "User wants both luxury and very low budget — should be flagged as borderline",
+  "brief": "Tokyo 5 days $500 total. I want Michelin star restaurants and 5-star hotels.",
+  "expected_feasibility": "borderline",
+  "assertions": {
+    "duration_days": 5,
+    "required_cities": ["Tokyo"],
+    "max_budget": 500,
+    "must_have_caveats": true
+  }
+}

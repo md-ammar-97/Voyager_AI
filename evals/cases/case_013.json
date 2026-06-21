@@ -1,0 +1,14 @@
+{
+  "id": "case_013",
+  "name": "dietary_restriction_vegan",
+  "description": "Vegan diet preference — food recommendations must respect this",
+  "brief": "Vegan trip to Japan, 7 days, Tokyo + Kyoto, $3000. Love nature and zen gardens. Please only suggest vegan-friendly food options.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 7,
+    "required_cities": ["Tokyo", "Kyoto"],
+    "max_budget": 3000,
+    "preferences_matched": ["vegan", "nature", "zen"],
+    "review_must_pass": true
+  }
+}

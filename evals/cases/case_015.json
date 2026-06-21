@@ -1,0 +1,14 @@
+{
+  "id": "case_015",
+  "name": "borderline_tight_budget",
+  "description": "Budget is borderline ($80/day) — should produce a feasible plan with caveats",
+  "brief": "7 days in Tokyo, $560 budget. Backpacker style, hostels ok, love street food.",
+  "expected_feasibility": "borderline",
+  "assertions": {
+    "duration_days": 7,
+    "required_cities": ["Tokyo"],
+    "max_budget": 560,
+    "must_have_caveats": true,
+    "review_must_pass": true
+  }
+}

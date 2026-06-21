@@ -1,0 +1,17 @@
+{
+  "id": "case_046",
+  "name": "tool_failure_all_search_results_empty",
+  "description": "Tool failure simulation — search returns no results; plan must degrade gracefully using KB fallback",
+  "brief": "5 days in Singapore. $2,500 budget. Into hawker food, gardens, and rooftop bars.",
+  "expected_feasibility": "feasible",
+  "special_behavior": "force_search_failure",
+  "assertions": {
+    "duration_days": 5,
+    "min_cities": 1,
+    "min_days_itinerary": 5,
+    "max_days_itinerary": 5,
+    "min_blocks_per_day": 3,
+    "must_have_caveats": true,
+    "pipeline_must_complete": true
+  }
+}

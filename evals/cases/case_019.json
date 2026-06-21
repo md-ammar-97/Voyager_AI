@@ -1,0 +1,17 @@
+{
+  "id": "case_019",
+  "name": "mock_adapter_japan_completeness",
+  "description": "Use MockToolAdapter — checks that the hardcoded Japan data flows end-to-end correctly",
+  "brief": "Plan a 5-day trip to Japan, Tokyo and Kyoto, $2500. Love temples.",
+  "expected_feasibility": "feasible",
+  "tool_adapter": "mock",
+  "assertions": {
+    "duration_days": 5,
+    "required_cities": ["Tokyo", "Kyoto"],
+    "max_budget": 2500,
+    "min_blocks_per_day": 3,
+    "requires_intercity_transport": true,
+    "review_must_pass": true,
+    "data_source_acceptable": ["mock"]
+  }
+}

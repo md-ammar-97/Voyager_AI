@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voyager AI - Choose Your Ride</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "terracotta-alert": "#C84C32",
+                    "on-surface-variant": "#444748",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-tertiary-fixed": "#1c1b1a",
+                    "sage-safe": "#4A6741",
+                    "tertiary-fixed-dim": "#cac6c4",
+                    "on-primary-fixed": "#1c1b1b",
+                    "surface-container-high": "#ebe7e6",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#484645",
+                    "surface-bright": "#fdf8f8",
+                    "surface": "#fdf8f8",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#63635f",
+                    "on-error": "#ffffff",
+                    "surface-white": "#FFFFFF",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#ddd9d8",
+                    "on-background": "#1c1b1b",
+                    "surface-container": "#f1edec",
+                    "inverse-primary": "#c8c6c5",
+                    "on-secondary-fixed": "#1b1c19",
+                    "outline": "#747878",
+                    "surface-carbon-overlay": "#222222",
+                    "on-secondary-fixed-variant": "#474744",
+                    "surface-tint": "#5f5e5e",
+                    "inverse-on-surface": "#f4f0ef",
+                    "primary-fixed": "#e5e2e1",
+                    "on-primary-fixed-variant": "#474746",
+                    "primary-container": "#1c1b1b",
+                    "background": "#fdf8f8",
+                    "on-primary-container": "#858383",
+                    "outline-variant": "#c4c7c7",
+                    "tertiary-container": "#1c1b1a",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#868382",
+                    "secondary-fixed": "#e4e2dd",
+                    "secondary-container": "#e1dfdb",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#e6e2df",
+                    "secondary": "#5e5e5b",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#c8c6c2",
+                    "surface-container-low": "#f7f3f2",
+                    "inverse-surface": "#313030",
+                    "primary": "#000000",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "0.5rem",
+                    "margin-desktop": "4rem",
+                    "stack-lg": "2rem",
+                    "margin-mobile": "1.25rem",
+                    "section-gap": "5rem",
+                    "gutter": "1.5rem",
+                    "stack-md": "1rem"
+            },
+            "fontFamily": {
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "display-hero": [
+                            "Instrument Serif"
+                    ],
+                    "headline-lg-mobile": [
+                            "Instrument Serif"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Instrument Serif"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Instrument Serif"
+                    ],
+                    "mono-ui": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-hero": [
+                            "80px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "36px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "mono-ui": [
+                            "13px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Custom Styles for AI Extraction Animation */
+        @keyframes pulse-border {
+            0% { border-color: rgba(26, 26, 26, 0.1); box-shadow: 0 0 0 0 rgba(26, 26, 26, 0.0); }
+            50% { border-color: rgba(26, 26, 26, 0.5); box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.05); }
+            100% { border-color: rgba(26, 26, 26, 0.1); box-shadow: 0 0 0 0 rgba(26, 26, 26, 0.0); }
+        }
+        .animate-extracting {
+            animation: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Brutalist / Editorial Overrides */
+        * { border-radius: 0 !important; } /* Brutalist structural undertones */
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col relative">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-surface hidden md:flex justify-between items-center w-full px-margin-desktop py-4 sticky top-0 z-50 border-b border-primary/10 flat no shadows text-primary font-label-caps text-label-caps">
+<div class="font-display-hero text-headline-md text-primary">
+            Voyager AI
+        </div>
+<ul class="flex space-x-8 items-center">
+<!-- Active Navigation Logic: "Explore" aligns closest to Landing/Planning -->
+<li>
+<a class="text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-200 scale-100 active:scale-95 transition-transform" href="#">
+                    Explore
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant pb-1 hover:text-primary transition-colors duration-200 scale-100 active:scale-95 transition-transform" href="#">
+                    Itineraries
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant pb-1 hover:text-primary transition-colors duration-200 scale-100 active:scale-95 transition-transform" href="#">
+                    Journal
+                </a>
+</li>
+</ul>
+<div class="flex items-center space-x-6">
+<button class="hover:text-primary transition-colors duration-200 scale-100 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="hover:text-primary transition-colors duration-200 scale-100 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+<button class="bg-primary text-surface-white px-6 py-3 font-label-caps text-label-caps hover:bg-surface-carbon-overlay transition-colors uppercase">
+                Plan Trip
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col lg:flex-row relative">
+<!-- Left Side: Hero Image / Inspiration -->
+<div class="lg:w-1/2 relative min-h-[50vh] lg:min-h-screen border-b lg:border-b-0 lg:border-r border-primary/10">
+<!-- Background Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQKcmGgXSwt9MrPce4tkikAM4fUx-1fS7mH6JKwAEWINP4H8gSJue8wANIm4jjhrmMCE-wxlyAkKvpS1o4tf6X8E6QTS759ttXKZNqKPAKhXNSaCVeH1Q8cpPXX692qoujarkK94P1Nhbu47renLpwbmBMx8WTCUEu5qIee6UV9sV3aKKM6Z_6Xjk4UwduovqRX30HcsohVmN0S5RAhBH-I8dRn3--I_cqASPFC-fPdK2UPBwbthW_6BYn2iIDOSetMKs3tFcBuw');">
+<div class="absolute inset-0 bg-gradient-to-r from-surface/80 to-transparent lg:hidden"></div>
+</div>
+<!-- Mobile Headline Overlay (Hidden on Desktop) -->
+<div class="absolute inset-0 p-margin-mobile flex items-end lg:hidden z-10">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary drop-shadow-md">
+                     Choose<br/>Your Ride
+                 </h1>
+</div>
+</div>
+<!-- Right Side: Input & Orchestrator Area -->
+<div class="lg:w-1/2 flex flex-col justify-center px-margin-mobile py-section-gap lg:px-margin-desktop bg-surface z-10">
+<div class="max-w-2xl w-full mx-auto space-y-stack-lg">
+<!-- Desktop Headline -->
+<h1 class="font-display-hero text-display-hero text-primary hidden lg:block tracking-tight mb-8">
+                    Choose Your Ride
+                </h1>
+<!-- Central Prompt Input -->
+<div class="relative group">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2 block tracking-widest" for="ai-prompt">
+                        Define The Parameters
+                    </label>
+<textarea class="w-full bg-transparent border-0 border-b-2 border-primary/20 focus:border-primary focus:ring-0 resize-none font-headline-md text-headline-md lg:font-headline-lg lg:text-headline-lg text-primary placeholder:text-on-surface-variant/40 py-2 transition-colors duration-300" id="ai-prompt" placeholder="Where to next?" rows="3">Plan a 5-day trip to Japan. Tokyo + Kyoto. $3,000 budget.</textarea>
+<!-- Decorative element -->
+<div class="absolute right-0 bottom-2 text-primary/30 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl">edit</span>
+</div>
+</div>
+<!-- The Orchestrator (Constraint Parsing) -->
+<div class="pt-stack-md space-y-stack-sm border-t border-primary/10 mt-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-mono-ui text-mono-ui text-on-surface-variant uppercase tracking-wide">
+                            The Orchestrator
+                        </h2>
+<span class="font-mono-ui text-mono-ui text-primary animate-pulse flex items-center gap-1">
+<span class="w-2 h-2 bg-primary rounded-none inline-block"></span>
+                            Parsing...
+                        </span>
+</div>
+<!-- Entity Chips -->
+<div class="flex flex-wrap gap-3">
+<!-- Chip: Destination -->
+<div class="inline-flex items-center gap-2 border border-primary/15 bg-surface-white px-4 py-2 font-body-md text-body-md text-primary animate-extracting hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 0;">location_on</span>
+<span class="font-medium text-on-surface-variant group-hover:text-primary">Destination:</span>
+<span>Japan</span>
+</div>
+<!-- Chip: Duration -->
+<div class="inline-flex items-center gap-2 border border-primary/15 bg-surface-white px-4 py-2 font-body-md text-body-md text-primary animate-extracting hover:bg-surface-container-low transition-colors cursor-pointer group" style="animation-delay: 0.2s;">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 0;">schedule</span>
+<span class="font-medium text-on-surface-variant group-hover:text-primary">Duration:</span>
+<span>5 Days</span>
+</div>
+<!-- Chip: Budget -->
+<div class="inline-flex items-center gap-2 border border-primary/15 bg-surface-white px-4 py-2 font-body-md text-body-md text-primary animate-extracting hover:bg-surface-container-low transition-colors cursor-pointer group" style="animation-delay: 0.4s;">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 0;">payments</span>
+<span class="font-medium text-on-surface-variant group-hover:text-primary">Budget:</span>
+<span>$3,000</span>
+</div>
+<!-- Chip: Preferences -->
+<div class="inline-flex items-center gap-2 border border-primary/15 bg-surface-white px-4 py-2 font-body-md text-body-md text-primary animate-extracting hover:bg-surface-container-low transition-colors cursor-pointer group" style="animation-delay: 0.6s;">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 0;">tune</span>
+<span class="font-medium text-on-surface-variant group-hover:text-primary">Focus:</span>
+<span>Food, Temples</span>
+</div>
+<!-- Add New Parameter Button -->
+<button class="inline-flex items-center justify-center border border-dashed border-primary/30 bg-transparent px-4 py-2 font-body-md text-body-md text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm mr-1">add</span> Add
+                        </button>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="pt-stack-lg flex items-center justify-between">
+<p class="font-mono-ui text-mono-ui text-on-surface-variant hidden md:block max-w-xs">
+                        Aesthetic: Informed Wanderlust. Sources compiled dynamically.
+                    </p>
+<button class="w-full md:w-auto bg-primary text-surface-white px-10 py-5 font-label-caps text-label-caps hover:bg-surface-carbon-overlay transition-colors uppercase tracking-widest flex items-center justify-center gap-3 active:scale-95 duration-200">
+                        Confirm &amp; Plan
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="bg-surface fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-3 md:hidden border-t border-primary/10 flat no shadows">
+<!-- Active Nav Item Logic: "Planner" is closest to intent -->
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:bg-surface-container-high transition-colors active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-label-caps text-[10px] uppercase tracking-wider">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="font-label-caps text-[10px] uppercase tracking-wider">Active Plan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-caps text-[10px] uppercase tracking-wider">Account</span>
+</a>
+</nav>
+<!-- Basic interactivity for demonstration -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.getElementById('ai-prompt');
+            
+            // Auto-resize textarea
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+            
+            // Initial resize
+            textarea.style.height = 'auto';
+            textarea.style.height = (textarea.scrollHeight) + 'px';
+            
+            // Simulate extraction stopping after a few seconds
+            setTimeout(() => {
+                document.querySelectorAll('.animate-extracting').forEach(el => {
+                    el.classList.remove('animate-extracting');
+                    el.classList.add('border-primary/40');
+                });
+                
+                const parsingIndicator = document.querySelector('.animate-pulse');
+                if(parsingIndicator) {
+                    parsingIndicator.classList.remove('animate-pulse', 'text-primary');
+                    parsingIndicator.classList.add('text-sage-safe');
+                    parsingIndicator.innerHTML = '<span class="material-symbols-outlined text-sm mr-1">check_circle</span> Locked';
+                }
+            }, 3500);
+        });
+    </script>
+</body></html>

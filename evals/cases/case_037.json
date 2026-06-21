@@ -1,0 +1,19 @@
+{
+  "id": "case_037",
+  "name": "multi_city_japan_4_cities",
+  "description": "Multi-city complexity — 4 cities in Japan, 12 days",
+  "brief": "12 days in Japan visiting Tokyo, Kyoto, Osaka, and Hiroshima. $4,500 budget. Into history, food, and anime culture.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 12,
+    "min_cities": 3,
+    "required_cities": ["Tokyo", "Kyoto"],
+    "max_budget": 4500,
+    "min_days_itinerary": 12,
+    "max_days_itinerary": 12,
+    "min_blocks_per_day": 3,
+    "requires_intercity_transport": true,
+    "review_must_pass": true,
+    "min_review_score": 55
+  }
+}

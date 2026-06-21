@@ -1,0 +1,15 @@
+{
+  "id": "case_005",
+  "name": "tool_failure_graceful_fallback",
+  "description": "Use FallbackToolAdapter — ensures plan completes with static data, not a crash",
+  "brief": "5 days in Tokyo, $2000, love anime and gaming.",
+  "expected_feasibility": "feasible",
+  "tool_adapter": "fallback",
+  "assertions": {
+    "duration_days": 5,
+    "required_cities": ["Tokyo"],
+    "max_budget": 2000,
+    "review_must_pass": true,
+    "data_source_acceptable": ["fallback", "cache"]
+  }
+}

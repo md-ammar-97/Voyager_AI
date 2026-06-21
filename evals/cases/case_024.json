@@ -1,0 +1,18 @@
+{
+  "id": "case_024",
+  "name": "happy_path_new_york_4day",
+  "description": "Happy path — New York City, 4 days, urban sightseeing",
+  "brief": "4 days in New York City. $1,800 budget. Want to see Central Park, the Met, Brooklyn Bridge, and catch a Broadway show. No fast food.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 4,
+    "min_cities": 1,
+    "required_cities": ["New York"],
+    "max_budget": 1800,
+    "min_days_itinerary": 4,
+    "max_days_itinerary": 4,
+    "min_blocks_per_day": 3,
+    "review_must_pass": true,
+    "min_review_score": 60
+  }
+}

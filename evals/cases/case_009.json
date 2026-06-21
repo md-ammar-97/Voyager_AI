@@ -1,0 +1,12 @@
+{
+  "id": "case_009",
+  "name": "budget_arithmetic_integrity",
+  "description": "Budget totals must always equal sum of categories (hard arithmetic check)",
+  "brief": "Japan 7 days Tokyo Kyoto $3000 solo traveler.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 7,
+    "budget_arithmetic_exact": true,
+    "review_must_pass": true
+  }
+}

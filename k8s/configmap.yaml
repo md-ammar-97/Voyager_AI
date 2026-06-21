@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: voyager-config
+  namespace: voyager
+data:
+  # ── LLM ────────────────────────────────────────────────────────────────────
+  GROQ_MODEL_FRONTIER: "llama-3.3-70b-versatile"
+  GROQ_MODEL_FAST: "llama-3.1-8b-instant"
+
+  # ── Database / Redis ────────────────────────────────────────────────────────
+  # Using Neon (external) + Upstash (external) — override these with your
+  # managed service URLs, or leave as-is to use in-cluster postgres/redis.
+  DATABASE_URL: "postgresql://voyager:voyager@postgres:5432/voyager"
+  REDIS_URL: "redis://redis:6379/0"
+
+  # ── URLs — replace YOUR_DOMAIN with your actual domain ─────────────────────
+  CORS_ORIGINS: "https://YOUR_DOMAIN.com"
+  API_BASE_URL: "https://api.YOUR_DOMAIN.com"
+  FRONTEND_BASE_URL: "https://YOUR_DOMAIN.com"
+  VOYAGER_API_BASE_URL: "http://api:8000"
+
+  # ── Routing ─────────────────────────────────────────────────────────────────
+  ORS_BASE_URL: "https://api.openrouteservice.org"
+
+  # ── Delivery ────────────────────────────────────────────────────────────────
+  FROM_EMAIL: "plans@mohdammar.com"
+  FROM_NAME: "Voyager AI"
+
+  # ── Runtime ─────────────────────────────────────────────────────────────────
+  LOG_LEVEL: "INFO"
+  ENVIRONMENT: "production"
+  MAX_COST_PER_REQUEST_USD: "1.20"
+  FREE_TIER_PLANS_PER_DAY: "3"

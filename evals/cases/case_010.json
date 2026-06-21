@@ -1,0 +1,14 @@
+{
+  "id": "case_010",
+  "name": "luxury_trip_high_budget",
+  "description": "High-budget trip — budget model should not cap or waste the budget",
+  "brief": "14 days in Japan, $20,000 budget, luxury hotels, private tours, michelin dining. Tokyo Kyoto Osaka.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 14,
+    "required_cities": ["Tokyo", "Kyoto", "Osaka"],
+    "max_budget": 20000,
+    "review_must_pass": true,
+    "budget_utilization_min_pct": 40
+  }
+}

@@ -1,0 +1,11 @@
+.env
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+server.err.log
+server.out.log
+dist
+htmlcov
+

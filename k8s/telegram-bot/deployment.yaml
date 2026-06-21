@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: telegram-bot
+  namespace: voyager
+  labels:
+    app: telegram-bot
+    app.kubernetes.io/part-of: voyager-ai
+spec:
+  # Single replica — Telegram only allows one webhook receiver per bot token.
+  # Scale-out via Redis-backed FSM ensures session state survives restarts.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: telegram-bot
+  strategy:
+    type: Recreate  # Prevent two instances conflicting on the same webhook
+  template:
+    metadata:
+      labels:
+        app: telegram-bot
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: telegram-bot
+          image: voyager-telegram-bot:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8443
+              name: webhook
+          envFrom:
+            - configMapRef:
+                name: voyager-config
+            - secretRef:
+                name: voyager-secrets
+          readinessProbe:
+            tcpSocket:
+              port: 8443
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 8443
+            initialDelaySeconds: 20
+            periodSeconds: 30
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

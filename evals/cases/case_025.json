@@ -1,0 +1,19 @@
+{
+  "id": "case_025",
+  "name": "happy_path_australia_14day",
+  "description": "Happy path — Australia east coast, 14 days, moderate budget",
+  "brief": "Two weeks in Australia. Sydney and Melbourne. $5,000 budget. Love wildlife, beaches, and good coffee culture.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 14,
+    "min_cities": 2,
+    "required_cities": ["Sydney", "Melbourne"],
+    "max_budget": 5000,
+    "min_days_itinerary": 14,
+    "max_days_itinerary": 14,
+    "min_blocks_per_day": 3,
+    "requires_intercity_transport": true,
+    "review_must_pass": true,
+    "min_review_score": 55
+  }
+}

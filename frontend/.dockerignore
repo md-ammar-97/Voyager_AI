@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+server.err.log
+server.out.log
+.vite
+

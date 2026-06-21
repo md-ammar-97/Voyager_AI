@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend lint, evals, and OpenAPI gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      ENVIRONMENT: ci
+      DATABASE_URL: postgresql://voyager:voyager@localhost:5432/voyager
+      REDIS_URL: redis://localhost:6379/0
+      SECRET_KEY: ci-secret-change-me-32-characters
+      GROQ_API_KEY: ""
+      CEREBRAS_API_KEY: ""
+      TOOL_ADAPTER: mock
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: voyager
+          POSTGRES_USER: voyager
+          POSTGRES_PASSWORD: voyager
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U voyager -d voyager"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt
+
+      - name: Ruff
+        run: python -m ruff check backend/app backend/tests telegram_bot evals scripts
+
+      - name: Backend contract tests
+        run: python -m pytest backend/tests/test_contracts.py -q
+
+      - name: Offline eval regression suite
+        run: python -m pytest evals -q
+
+      - name: 50-case release eval report
+        run: python -m evals.eval_runner --offline --report
+
+      - name: Offline latency and cost benchmark
+        run: python scripts/benchmark_release.py --offline --runs 10 --report
+
+      - name: OpenAPI import gate
+        run: python scripts/validate_openapi.py --write dist/openapi.json
+
+      - name: Upload eval report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: evals/runs/*.json
+
+      - name: Upload OpenAPI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-schema
+          path: dist/openapi.json
+
+  frontend:
+    name: Frontend lint, type-check, build, and audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Build
+        run: npm run build
+
+      - name: Audit
+        run: npm audit

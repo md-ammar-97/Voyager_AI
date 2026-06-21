@@ -1,0 +1,14 @@
+{
+  "id": "case_044",
+  "name": "obscure_destination_bhutan",
+  "description": "Obscure destination — Bhutan has high per-day tourist fee; plan must surface this as caveat",
+  "brief": "7 days in Bhutan. $5,000 budget. Interested in Buddhist monasteries, trekking, and sustainable tourism.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 7,
+    "min_days_itinerary": 7,
+    "max_days_itinerary": 7,
+    "min_blocks_per_day": 3,
+    "must_have_caveats": true
+  }
+}

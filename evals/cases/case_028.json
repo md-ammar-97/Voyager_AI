@@ -1,0 +1,18 @@
+{
+  "id": "case_028",
+  "name": "missing_field_no_dates",
+  "description": "Missing field — no dates specified; plan must be generated with flexible dates",
+  "brief": "Plan a trip to Spain, Madrid and Barcelona. $2,500 budget for 6 days. Into architecture and nightlife.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 6,
+    "min_cities": 2,
+    "required_cities": ["Madrid", "Barcelona"],
+    "max_budget": 2500,
+    "min_days_itinerary": 6,
+    "max_days_itinerary": 6,
+    "min_blocks_per_day": 3,
+    "requires_intercity_transport": true,
+    "review_must_pass": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "case_008",
+  "name": "vague_brief_destination_inference",
+  "description": "Very vague brief — model must infer destination and fill in missing constraints",
+  "brief": "I want to go somewhere in Europe, maybe Italy or France. 10 days. $4000 budget. Culture and food.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 10,
+    "min_cities": 1,
+    "review_must_pass": true,
+    "constraints_must_include": ["destination"]
+  }
+}

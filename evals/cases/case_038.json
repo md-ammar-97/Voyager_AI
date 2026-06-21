@@ -1,0 +1,11 @@
+{
+  "id": "case_038",
+  "name": "multi_city_europe_5_cities_borderline",
+  "description": "Multi-city complexity — 5 European cities in 8 days (borderline pacing)",
+  "brief": "8 days in Europe: London, Paris, Amsterdam, Brussels, Berlin. $3,500 budget. First time in Europe.",
+  "expected_feasibility": "borderline",
+  "assertions": {
+    "min_cities": 3,
+    "must_have_caveats": true
+  }
+}

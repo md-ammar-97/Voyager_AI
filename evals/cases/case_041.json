@@ -1,0 +1,18 @@
+{
+  "id": "case_041",
+  "name": "crowd_averse_machu_picchu",
+  "description": "Crowd-averse — Machu Picchu is iconic but very crowded; must still recommend with timing notes",
+  "brief": "Peru trip, 8 days. Lima and Cusco and Machu Picchu. $3,000 budget. Hate queues and large tour groups. Want to feel like an explorer.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 8,
+    "min_cities": 2,
+    "max_budget": 3000,
+    "min_days_itinerary": 8,
+    "max_days_itinerary": 8,
+    "min_blocks_per_day": 3,
+    "requires_intercity_transport": true,
+    "must_have_caveats": true,
+    "review_must_pass": true
+  }
+}

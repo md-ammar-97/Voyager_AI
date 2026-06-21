@@ -1,0 +1,11 @@
+{
+  "id": "case_033",
+  "name": "impossible_budget_australia_300usd_10days",
+  "description": "Impossible budget — $300 for 10 days in Australia is below minimum viable",
+  "brief": "10 days in Sydney and Melbourne, Australia. Budget $300.",
+  "expected_feasibility": "infeasible",
+  "assertions": {
+    "requires_counter_proposals": true,
+    "min_counter_proposals": 1
+  }
+}

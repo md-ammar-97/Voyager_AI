@@ -1,0 +1,14 @@
+{
+  "id": "case_043",
+  "name": "obscure_destination_faroe_islands",
+  "description": "Obscure destination — Faroe Islands with limited KB data; must produce plan with low-confidence labels",
+  "brief": "6 days in the Faroe Islands. $3,000 budget. Love dramatic landscapes and hiking. Want to escape the tourist trail completely.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 6,
+    "min_days_itinerary": 6,
+    "max_days_itinerary": 6,
+    "min_blocks_per_day": 3,
+    "must_have_caveats": true
+  }
+}

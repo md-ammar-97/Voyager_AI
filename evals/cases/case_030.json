@@ -1,0 +1,17 @@
+{
+  "id": "case_030",
+  "name": "missing_field_no_avoidances",
+  "description": "Missing field — no avoidances stated; plan should proceed normally",
+  "brief": "I want to go to Seoul, South Korea for 5 days. $2,000 budget. Interested in K-pop culture, street food, and palaces.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 5,
+    "min_cities": 1,
+    "required_cities": ["Seoul"],
+    "max_budget": 2000,
+    "min_days_itinerary": 5,
+    "max_days_itinerary": 5,
+    "min_blocks_per_day": 3,
+    "review_must_pass": true
+  }
+}

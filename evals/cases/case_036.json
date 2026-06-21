@@ -1,0 +1,17 @@
+{
+  "id": "case_036",
+  "name": "tight_budget_india_7day",
+  "description": "Tight budget — India is affordable; $500 for 7 days is tight but viable",
+  "brief": "7 days in Rajasthan, India. Jaipur and Udaipur. $500 budget. Happy to stay in budget guesthouses and eat local food.",
+  "expected_feasibility": "feasible",
+  "assertions": {
+    "duration_days": 7,
+    "min_cities": 2,
+    "max_budget": 500,
+    "min_days_itinerary": 7,
+    "max_days_itinerary": 7,
+    "min_blocks_per_day": 3,
+    "requires_intercity_transport": true,
+    "must_have_caveats": true
+  }
+}
